@@ -7,6 +7,7 @@ use App\Models\Article;
 use App\Models\Category;
 use App\Models\Tag;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
@@ -39,8 +40,11 @@ class ArticleController extends Controller
             'title' => $data['title'],
             'slug' => $this->uniqueSlug($data['title']),
             'content' => $data['content'],
+             'cover_image' => $request->hasFile('cover_image')
+                ? $request->file('cover_image')->store('covers', 'public') : null,
             'status' => $data['status'],
             'published_at' => $data['status'] === 'published' ? now() : null,
+
         ]);
 
         $article->tags()->sync($data['tags'] ?? []);
@@ -62,6 +66,15 @@ class ArticleController extends Controller
     {
         $data = $request->validated();
 
+        $coverPath = $article->cover_image;
+
+        if ($request->hasFile('cover_image')) {
+            if ($coverPath) {
+                Storage::disk('public')->delete($coverPath);
+            }
+            $coverPath = $request->file('cover_image')->store('covers', 'public');
+        }
+
         $article->update([
             'category_id' => $data['category_id'],
             'title' => $data['title'],
@@ -69,6 +82,7 @@ class ArticleController extends Controller
                 ? $article->slug
                 : $this->uniqueSlug($data['title'], $article->id),
             'content' => $data['content'],
+            'cover_image' => $coverPath,
             'status' => $data['status'],
             'published_at' => $data['status'] === 'published'
                 ? ($article->published_at ?? now())
@@ -83,6 +97,10 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
+        if ($article->cover_image) {
+            Storage::disk('public')->delete($article->cover_image);
+        }
+
         $article->delete();
 
         return redirect()->route('articles.index')

@@ -27,7 +27,13 @@
             @forelse ($articles as $article)
                 <tr>
                     <td>{{ $articles->firstItem() + $loop->index }}</td>
-                    <td>{{ $article->title }}</td>
+                    <td>
+                        @if ($article->cover_image)
+                            <img src="{{ asset('storage/' . $article->cover_image) }}"
+                                alt="" style="height: 40px;" class="me-2 rounded">
+                        @endif
+                        {{ $article->title }}
+                    </td>
                     <td>{{ $article->category->name }}</td>
                     <td>{{ $article->user->name }}</td>
                     <td>
