@@ -44,6 +44,21 @@
 </div>
 
 <div class="mb-3">
+    <label for="cover_image" class="form-label">Gambar Sampul (opsional)</label>
+    @if ($article->cover_image)
+        <div class="mb-2">
+            <img src="{{ asset('storage/' . $article->cover_image) }}"
+                 alt="Sampul" class="img-thumbnail" style="max-height: 150px;">
+        </div>
+    @endif
+    <input type="file" name="cover_image" id="cover_image" accept="image/*"
+           class="form-control @error('cover_image') is-invalid @enderror">
+    @error('cover_image')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
+
+<div class="mb-3">
     <label for="content" class="form-label">Isi Artikel</label>
     <textarea name="content" id="content" rows="10"
               class="form-control @error('content') is-invalid @enderror">{{ old('content', $article->content) }}</textarea>

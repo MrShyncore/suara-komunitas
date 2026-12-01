@@ -20,6 +20,7 @@ class ArticleRequest extends FormRequest
             'tags' => ['nullable', 'array'],
             'tags.*' => ['exists:tags,id'],
             'status' => ['required', 'in:draft,published'],
+            'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 
@@ -30,6 +31,9 @@ class ArticleRequest extends FormRequest
             'content.required' => 'Isi artikel wajib diisi.',
             'content.min' => 'Isi artikel minimal 50 karakter.',
             'category_id.required' => 'Pilih salah satu kategori.',
+            'cover_image.image' => 'File harus berupa gambar.',
+            'cover_image.mimes' => 'Format gambar harus jpg, jpeg, png, atau webp.',
+            'cover_image.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
     }
 }
