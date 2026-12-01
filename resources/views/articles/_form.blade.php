@@ -48,7 +48,14 @@
     @if ($article->cover_image)
         <div class="mb-2">
             <img src="{{ asset('storage/' . $article->cover_image) }}"
-                 alt="Sampul" class="img-thumbnail" style="max-height: 150px;">
+                alt="Sampul" class="img-thumbnail" style="max-height: 150px;">
+            <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" name="remove_cover"
+                    id="remove_cover" value="1">
+                <label class="form-check-label" for="remove_cover">
+                    Hapus gambar sampul
+                </label>
+            </div>
         </div>
     @endif
     <input type="file" name="cover_image" id="cover_image" accept="image/*"

@@ -68,6 +68,13 @@ class ArticleController extends Controller
 
         $coverPath = $article->cover_image;
 
+        // 1. Hapus gambar kalau checkbox dicentang
+        if ($request->boolean('remove_cover') && $coverPath) {
+            Storage::disk('public')->delete($coverPath);
+            $coverPath = null;
+        }
+
+        // 2. Ganti gambar kalau ada file baru
         if ($request->hasFile('cover_image')) {
             if ($coverPath) {
                 Storage::disk('public')->delete($coverPath);
