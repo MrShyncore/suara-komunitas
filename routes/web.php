@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TagController;
+use App\Http\Controllers\ArticleController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,5 +20,9 @@ Route::resource('categories', CategoryController::class)
     ->middleware('auth');
 
 Route::resource('tags', TagController::class)
+    ->except('show')
+    ->middleware('auth');
+
+Route::resource('articles', ArticleController::class)
     ->except('show')
     ->middleware('auth');
