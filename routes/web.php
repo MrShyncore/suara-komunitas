@@ -9,3 +9,9 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+use App\Http\Controllers\CategoryController;
+
+Route::resource('categories', CategoryController::class)
+    ->except('show')
+    ->middleware('auth');
