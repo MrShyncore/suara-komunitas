@@ -31,14 +31,17 @@
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="{{ route('categories.index') }}">Kategori</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ route('tags.index') }}">Tag</a>
-                        </li>
-                        <li class="nav-item">
                             <a class="nav-link" href="{{ route('articles.index') }}">Artikel</a>
                         </li>
+
+                        @can('manage-taxonomy')
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('categories.index') }}">Kategori</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('tags.index') }}">Tag</a>
+                            </li>
+                        @endcan
                     </ul>
 
                     <!-- Right Side Of Navbar -->
