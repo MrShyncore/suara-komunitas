@@ -33,6 +33,9 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('categories.index') }}">Kategori</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('tags.index') }}">Tag</a>
+                        </li>
                     </ul>
 
                     <!-- Right Side Of Navbar -->
