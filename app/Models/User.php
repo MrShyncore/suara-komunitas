@@ -16,7 +16,20 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+    public function articles()
+    {
+        return $this->hasMany(Article::class);
+    }
 
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
     /**
      * Get the attributes that should be cast.
      *
