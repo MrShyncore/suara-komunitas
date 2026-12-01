@@ -15,6 +15,7 @@ class ArticleController extends Controller
     {
         $articles = Article::with(['category', 'user'])
             ->withCount('comments')
+            ->when(! auth()->user()->isAdmin(), fn ($q) => $q->where('user_id', auth()->id()))
             ->latest()
             ->paginate(10);
 
@@ -55,6 +56,7 @@ class ArticleController extends Controller
 
     public function edit(Article $article)
     {
+        Gate::authorize('update', $article);
         return view('articles.edit', [
             'article' => $article,
             'categories' => Category::orderBy('name')->get(),
@@ -64,6 +66,7 @@ class ArticleController extends Controller
 
     public function update(ArticleRequest $request, Article $article)
     {
+        Gate::authorize('update', $article);
         $data = $request->validated();
 
         $coverPath = $article->cover_image;
@@ -97,6 +100,7 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
+        Gate::authorize('delete', $article);
         if ($article->cover_image) {
             Storage::disk('public')->delete($article->cover_image);
         }

@@ -45,13 +45,17 @@
                     </td>
                     <td>{{ $article->comments_count }}</td>
                     <td>
-                        <a href="{{ route('articles.edit', $article) }}" class="btn btn-sm btn-warning">Ubah</a>
-                        <form action="{{ route('articles.destroy', $article) }}" method="POST" class="d-inline"
-                              onsubmit="return confirm('Hapus artikel ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                        </form>
+                        @can('update', $article)
+                            <a href="{{ route('articles.edit', $article) }}" class="btn btn-sm btn-warning">Ubah</a>
+                        @endcan
+                        @can('delete', $article)
+                            <form action="{{ route('articles.destroy', $article) }}" method="POST" class="d-inline"
+                                onsubmit="return confirm('Hapus artikel ini?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                            </form>
+                        @endcan
                     </td>
                 </tr>
             @empty

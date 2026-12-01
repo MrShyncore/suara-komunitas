@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\ArticleController;
+use Illuminate\Support\Facades\Gate;
 
 Route::get('/', function () {
     return view('welcome');
@@ -17,11 +18,11 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::resource('categories', CategoryController::class)
     ->except('show')
-    ->middleware('auth');
+    ->middleware(['auth', 'can:manage-taxonomy']);
 
 Route::resource('tags', TagController::class)
     ->except('show')
-    ->middleware('auth');
+    ->middleware(['auth', 'can:manage-taxonomy']);
 
 Route::resource('articles', ArticleController::class)
     ->except('show')
