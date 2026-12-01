@@ -21,6 +21,7 @@ class ArticleRequest extends FormRequest
             'tags.*' => ['exists:tags,id'],
             'status' => ['required', 'in:draft,published'],
             'cover_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_cover' => ['nullable', 'boolean'],
         ];
     }
 
