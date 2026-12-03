@@ -31,7 +31,7 @@ class BlogController extends Controller
     {
         abort_unless($article->status === 'published', 404);
 
-        $article->load(['category', 'user', 'tags']);
+        $article->load(['category', 'user', 'tags', 'comments.user']);
 
         return view('blog.show', compact('article'));
     }
