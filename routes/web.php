@@ -7,7 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Gate;
-use App\Http\controllers\BlogController
+use App\Http\controllers\BlogController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -28,5 +28,6 @@ Route::resource('tags', TagController::class)
 Route::resource('articles', ArticleController::class)
     ->except('show')
     ->middleware('auth');
-Route::get('/', [BlogController::class,'index'])->name(blog.index);
-Route::get('/artike/{article:slug}', [BlogController::class,'show'])->name(blog.show);
+    
+Route::get('/', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/artikel/{article:slug}', [BlogController::class, 'show'])->name('blog.show');
