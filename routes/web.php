@@ -8,6 +8,7 @@ use App\Http\Controllers\TagController;
 use App\Http\Controllers\ArticleController;
 use Illuminate\Support\Facades\Gate;
 use App\Http\controllers\BlogController;
+use App\Http\controllers\CommentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -31,3 +32,8 @@ Route::resource('articles', ArticleController::class)
     
 Route::get('/', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/artikel/{article:slug}', [BlogController::class, 'show'])->name('blog.show');
+
+Route::post('/artikel/{article:slug}/komentar', [CommentController::class, 'store'])
+    ->name('comments.store')->middleware('auth');
+Route::delete('/komentar/{comment}', [CommentController::class, 'destroy'])
+    ->name('comments.destroy')->middleware('auth');
